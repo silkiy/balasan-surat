@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --font-sans: var(--font-sans);
+    --font-serif: var(--font-serif);
+    --font-hand: var(--font-hand);
+  }
+
+  body {
+    font-family: var(--font-sans), sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-hand {
+  font-family: var(--font-hand), cursive;
+}
+
+/* Subtle Parchment Texture & Paper Lines */
+.paper-texture {
+  background-color: #fdfbf7;
+  background-image: radial-gradient(#ead9c9 0.75px, transparent 0.75px), radial-gradient(#ead9c9 0.75px, #fdfbf7 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+.envelope-gradient {
+  background: linear-gradient(145deg, #f5ebe0 0%, #ecd7c6 100%);
+}
+
+.letter-shadow {
+  box-shadow: 0 10px 30px -10px rgba(78, 52, 46, 0.12), 0 4px 6px -2px rgba(78, 52, 46, 0.05);
+}
+
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px -10px rgba(120, 60, 50, 0.15);
+}
+
+/* Wax Seal Pulsing Glow */
+@keyframes wax-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(186, 73, 73, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(186, 73, 73, 0.7), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+  }
+}
+
+.wax-seal {
+  background: radial-gradient(circle at 35% 35%, #b94242 0%, #8f2626 70%, #5d1717 100%);
+  animation: wax-glow 3s infinite ease-in-out;
+}
+
+/* Glassmorphism Romantic Minimal */
+.glass-panel {
+  background: rgba(255, 253, 250, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(228, 206, 192, 0.6);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5ede4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6bead;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bfa390;
 }
